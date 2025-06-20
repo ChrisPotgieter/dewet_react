@@ -1,5 +1,6 @@
 
-import VerticalSlider from './common/verticalSlider';
+import Landing from './components/landing';
+import PersonalFavorites from './components/personalFavorites';
 
 function App() {
 
@@ -7,7 +8,8 @@ function App() {
   return (
     <>
      <div className="app">
-      <VerticalSlider />
+   {/*  <Landing/> */}
+      <PersonalFavorites/>
     </div>  
     </>
   )
