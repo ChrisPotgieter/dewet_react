@@ -79,12 +79,14 @@ export default function PersonalFavorites() {
                   className="overlay"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                >
+                > 
                   <span className="card-text">{card.title}</span>
-                  <div className="hover-play">
+                 <div className="hover-play">
+
             <div className="play-button">
               ▶
           </div>
+           <span className="hover-text">{card.title}</span>
         </div>
                 </motion.div>
               </motion.div>
