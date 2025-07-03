@@ -7,8 +7,42 @@
 html, body {
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow: auto;
   background-color: #0f0f2d; /* Match your background */
+}
+
+.corner-logo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 4%;
+  height: auto; /* keeps aspect ratio */
+  z-index: 100;
+  pointer-events: none; /* optional: allows clicks through logo */
+}
+
+.corner-title1 {
+  position: absolute;
+  top:2%;
+  left: 6%;
+  width: 4%;
+  height: auto; /* keeps aspect ratio */
+  z-index: 100;
+  pointer-events: none; 
+  font-size: 2.5rem;
+  font-weight: 100;
+}
+
+.corner-title2 {
+  position: absolute;
+  top:8%;
+  left: 7%;
+  width: 4%;
+  height: auto; /* keeps aspect ratio */
+  z-index: 100;
+  pointer-events: none; 
+   font-size: 2.5rem;
+    font-weight: 100;
 }
 
 .container {
@@ -16,7 +50,7 @@ html, body {
   height: 100vh;
   position: relative;
   overflow: hidden;
-  background-color:#dd4a56;
+  background-color: #39393C;
 }
 .img-slide {
   position: relative;
@@ -108,21 +142,3 @@ html, body {
   background: rgba(0, 0, 0, 0.2);
 }
 
-.slide-text {
-  position: absolute;
-  bottom: 50px;
-  left: 40px;
-  color: #fff;
-  z-index: 3;
-}
-
-.slide-text h2 {
-  margin: 0;
-  font-size: 2rem;
-}
-
-.slide-text p {
-  margin-top: 0.5rem;
-  max-width: 300px;
-  font-size: 1rem;
-}

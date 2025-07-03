@@ -2,6 +2,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation,Autoplay } from 'swiper/modules';
 import '../styles/gallery.css'
 import { useEffect, useRef, useState } from 'react';
+import { motion } from "framer-motion";
 /*
 const slidesData1 = [
   {
@@ -46,9 +47,17 @@ const slidesData2 = [
   }
 ];
 
+const DATA = Array.from({ length: 30 }, (_, i) => ({
+  id: i,
+  title: i % 2 === 0 ? "Test" : "Lorem Ip", // Only some have titles
+  src: `https://picsum.photos/id/${i + 30}/800/500`,
+}));
+
 export default function Gallery() {
       const lineRef = useRef(null);
       const [isVisible, setIsVisible] = useState(false);
+       const BATCH = 6;
+  const [count, setCount] = useState(BATCH);
 
         useEffect(() => {
           const observer = new IntersectionObserver(([entry]) => {
@@ -63,7 +72,7 @@ export default function Gallery() {
         }, []);
         
   return (
-    <div className="pcontainer">
+    <div className="container">
        <div className="line-heading">
         <span className="title">Beyond the Screen</span>
         <div
@@ -71,6 +80,43 @@ export default function Gallery() {
           className={`horizontal-line ${isVisible ? 'animate' : ''}`}
         ></div>
       </div>
+      <>
+      <motion.section className="grid-wrapper" layout>
+        {DATA.slice(0, count).map((item) => (
+          <motion.div
+            key={item.id}
+            className="card"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+          >
+            <img src={item.src} alt="" />
+             <div className="hover-play">
+            <div className="play-button">
+              ▶
+          </div>
+           <span className="hover-text">{item.title}</span>
+          </div>
+
+
+          
+          </motion.div>
+        ))}
+      </motion.section>
+
+      {count < DATA.length && (
+        <div className="loadmore-wrapper">
+          <div className="divider" />
+          <button
+            className="loadmore"
+            onClick={() => setCount((c) => c + BATCH)}
+          >
+            Load More
+          </button>
+          <div className="divider" />
+        </div>
+      )}
+    </>
     </div>
   );
 }

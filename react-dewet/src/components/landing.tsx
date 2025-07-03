@@ -1,6 +1,7 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation,Autoplay } from 'swiper/modules';
 import '../styles/landing.css'
+import Header from '../common/Header';
 /*
 const slidesData1 = [
   {
@@ -48,6 +49,8 @@ const slidesData2 = [
 export default function Landing() {
   return (
     <div className="container">
+
+      <Header/>
        <Swiper
         className="image-slider1"
         direction="vertical"
@@ -62,6 +65,11 @@ export default function Landing() {
           <SwiperSlide key={`image-${index}`}>
             <div className="img-slide">
               <h1>{slide.title}</h1>
+              
+               <div className="wrapper">
+   
+  
+</div>
               <img src={slide.image} alt={slide.alt} />
               <div className="overlay" />
             </div>

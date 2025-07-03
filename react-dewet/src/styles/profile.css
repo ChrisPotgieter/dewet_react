@@ -1,0 +1,84 @@
+.hero-final {
+  background: #2f2f2f;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 5vw;
+}
+
+/* container aligned left */
+.stack-container {
+  position: relative;
+  width: 45%;
+  max-width: 90vw;
+  aspect-ratio: 16 / 9;
+}
+
+/* shared card style */
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* permanently “fanned‑out” look */
+.card-back {
+  background: #fff;
+  transform: translate(150px, 150px) scale(0.85) rotate(2deg);
+  z-index: 1;
+}
+
+.card-mid {
+  background: #444;
+  transform: translate(75px, 75px) scale(0.93) rotate(1deg);
+  z-index: 2;
+}
+
+.card-front {
+  overflow: hidden;
+  z-index: 3;               /* top layer */
+}
+
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* overlapping text */
+.hero-text {
+  position: absolute;
+  top: 20%;
+  left: 5%;
+  z-index: 4;
+  color: #fff;
+  max-width: 90%;
+}
+
+.hero-text h1 {
+  font-size: 3.5rem;
+  margin: 0;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.hero-text p,
+.hero-description {
+  font-size: 1.3rem;
+  margin-top: 1rem;
+}
+
+.hero-description {
+  color: #ddd;
+  line-height: 1.5;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.bar {
+  opacity: 0.6;
+}

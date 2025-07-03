@@ -1,0 +1,49 @@
+/* Sticky header wrapper */
+.header-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* When hidden, ignore mouse */
+}
+
+/* Nav container */
+.nav-bar {
+  pointer-events: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  background: white;
+  padding: 1rem 2rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Links */
+.nav-link {
+  text-decoration: none;
+  color: black;
+  font-family: sans-serif;
+  font-weight: 500;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+  transition: background 0.3s;
+}
+
+.nav-link:hover {
+  background: #eee;
+}
+
+.home-link {
+  background: #eee;
+}
+
+/* Icon size */
+.home-icon {
+  width: 24px;
+  height: 24px;
+}
