@@ -27,7 +27,7 @@ export default function ContactUs() {
    
   
       <div className="line-heading">
-        <span className="title">A selection of my personal favorites</span>
+        <span className="light-span">A selection of my personal favorites</span>
         <div
           ref={lineRef}
           className={`horizontal-line ${isVisible ? 'animate' : ''}`}

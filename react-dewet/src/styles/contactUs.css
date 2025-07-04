@@ -57,9 +57,7 @@ body { margin: 0; background: var(--bg-dark); color: var(--text); font-family: I
 }
 
 /* ---------- headline w/ animated underline ---------- */
-.line-heading {
-  margin-bottom: 3.5rem;
-}
+
 
 .title {
   display: inline-block;

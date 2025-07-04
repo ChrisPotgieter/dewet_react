@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import '../styles/profile.css';
 import { useEffect, useRef, useState } from "react";
+import CinematographerProfile from "./cinematographerProfile";
 
 export default function Profile() {
   const lineRef = useRef(null);
@@ -31,13 +32,20 @@ export default function Profile() {
   return (
     <div  className="container">
      <div className="line-heading">
-        <span className="title">A selection of my personal favorites</span>
+        <span className="light-span">Whose eye is behind the lens ? </span>
         <div
           ref={lineRef}
           className={`horizontal-line ${isVisible ? 'animate' : ''}`}
         ></div>
       </div>
-    <section className="hero-final">
+
+
+       <div className="contact-section">
+<section className="hero-final2 full-col">
+<CinematographerProfile/>
+</section>
+
+ <section className="hero-final full-col">
       <div className="stack-container">
         {/* optional animated text */}
         <motion.div className="hero-text" variants={text} initial="initial" animate="animate">
@@ -50,23 +58,20 @@ export default function Profile() {
             Cinematographer <span className="bar">|</span> Camera Operator
           </p>
 
-          <div className="hero-description">
-            Passionate about capturing emotion through the lens. Specialized in cinematic
-            visuals, storytelling, and immersive camera work.
-          </div>
         </motion.div>
 
-        {/* ⬇️ 3 static, staggered cards */}
         <div className="card card-back" />
         <div className="card card-mid" />
         <div className="card card-front">
           <img
-            src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1200&q=80"
+            src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cGhvdG9ncmFwaGVyfGVufDB8fDB8fHww"
             alt="portrait"
           />
         </div>
       </div>
     </section>
+       </div>
+   
     
  </div> );
 }
