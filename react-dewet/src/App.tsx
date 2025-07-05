@@ -13,13 +13,14 @@ function App() {
     <>
      <StickyHeader/>
      <div className="app">
-       <Landing/> 
-       <PersonalFavorites/>
        
+      <Landing/> 
+       <PersonalFavorites/>
+       <Gallery/>
       
-      {/*  <Gallery/>*/} 
+      
       <Profile/>
-      <ContactUs/>
+      <ContactUs/> {/* */} 
     </div>  
     </>
   )

@@ -10,6 +10,9 @@
   box-shadow: 0 20px 40px rgba(167, 167, 167, 0.12);
   display: grid;
   gap: 10px;
+  padding-bottom: 40px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 0%, rgba(167, 167, 167, 0.12) 90%);
 }
 
 /* 50% width on medium+ screens */

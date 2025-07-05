@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import '../styles/profile.css';
+
 import { useEffect, useRef, useState } from "react";
 import CinematographerProfile from "./cinematographerProfile";
 
@@ -30,7 +31,7 @@ export default function Profile() {
   };
 
   return (
-    <div  className="container">
+    <div  className="pContainer">
      <div className="line-heading">
         <span className="light-span">Whose eye is behind the lens ? </span>
         <div

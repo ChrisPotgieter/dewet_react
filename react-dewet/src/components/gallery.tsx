@@ -3,61 +3,27 @@ import { Navigation,Autoplay } from 'swiper/modules';
 import '../styles/gallery.css'
 import { useEffect, useRef, useState } from 'react';
 import { motion } from "framer-motion";
-/*
-const slidesData1 = [
-  {
-    title: "Rome, Italy",
-    description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/image11.jpg",
-    alt: "Rome"
-  },
-  {
-    title: "London, England",
-    description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/image10.jpg",
-    alt: "London"
-  },
-  {
-    title: "Paris, France",
-    description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/image12.jpg",
-    alt: "Paris"
-  }
-];*/
+import LoadButton from '../common/loadButton';
 
-
-const slidesData2 = [
-  {
-    title: "Rome, Italy",
-    description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/image11.jpg",
-    alt: "Rome"
-  },
-  {
-    title: "London, England",
-    description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/image10.jpg",
-    alt: "London"
-  },
-  {
-    title: "Paris, France",
-    description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/image12.jpg",
-    alt: "Paris"
-  }
-];
-
-const DATA = Array.from({ length: 30 }, (_, i) => ({
+const ALL_IMAGES = Array.from({ length: 30 }, (_, i) => ({
   id: i,
-  title: i % 2 === 0 ? "Test" : "Lorem Ip", // Only some have titles
-  src: `https://picsum.photos/id/${i + 30}/800/500`,
+  label: `Pic ${i + 1}`,
+  src: `https://picsum.photos/id/${i + 100}/600/400`,
 }));
+
+const INITIAL = 6;   // 3 columns × 2 rows
+const STEP     = 3;  // how many to add per click (one new full row)
+
 
 export default function Gallery() {
       const lineRef = useRef(null);
       const [isVisible, setIsVisible] = useState(false);
-       const BATCH = 6;
-  const [count, setCount] = useState(BATCH);
+  const [visible, setVisible] = useState(INITIAL);
+
+  const add   = () => setVisible((v) => Math.min(v + STEP, ALL_IMAGES.length));
+  const reset = () => setVisible(INITIAL);
+
+  const atMax = visible >= 9;
 
         useEffect(() => {
           const observer = new IntersectionObserver(([entry]) => {
@@ -72,51 +38,32 @@ export default function Gallery() {
         }, []);
         
   return (
-    <div className="container">
+    <div className="pContainer">
        <div className="line-heading">
-        <span className="light-span">Beyond the Screen</span>
+        <span className="light-span">Beyond the screen</span>
         <div
           ref={lineRef}
           className={`horizontal-line ${isVisible ? 'animate' : ''}`}
         ></div>
       </div>
-      <>
-      <motion.section className="grid-wrapper" layout>
-        {DATA.slice(0, count).map((item) => (
-          <motion.div
-            key={item.id}
-            className="card"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-          >
-            <img src={item.src} alt="" />
-             <div className="hover-play">
-            <div className="play-button">
-              ▶
-          </div>
-           <span className="hover-text">{item.title}</span>
-          </div>
-
-
-          
-          </motion.div>
-        ))}
-      </motion.section>
-
-      {count < DATA.length && (
-        <div className="loadmore-wrapper">
-          <div className="divider" />
-          <button
-            className="loadmore"
-            onClick={() => setCount((c) => c + BATCH)}
-          >
-            Load More
-          </button>
-          <div className="divider" />
-        </div>
-      )}
-    </>
+       <section className="exp-grid-wrap">
+  <div className="exp-grid">
+    {ALL_IMAGES.slice(0, visible).map((img) => (
+      <figure key={img.id} className="exp-cell">
+        <img src={img.src} alt={img.label} />
+        <figcaption>{img.label}</figcaption>
+      </figure>
+    ))}
+  </div>
+<br></br>
+  <div className="exp-controls">
+    <LoadButton
+      label={visible >= 9 ? "Show Less" : "Show More"}
+      href="#next"
+      onClick={visible >= 9 ? reset : add}
+    />
+  </div>
+</section>
     </div>
   );
 }
