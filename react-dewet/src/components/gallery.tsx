@@ -47,12 +47,17 @@ export default function Gallery() {
         ></div>
       </div>
        <section className="exp-grid-wrap">
-  <div className="exp-grid">
+     <div className="exp-grid">
     {ALL_IMAGES.slice(0, visible).map((img) => (
       <figure key={img.id} className="exp-cell">
-        <img src={img.src} alt={img.label} />
-        <figcaption>{img.label}</figcaption>
-      </figure>
+  <img src={img.src} alt={img.label} />
+  <figcaption>{img.label}</figcaption>
+
+  {/* overlay */}
+  <div className="hover-play">
+    <div className="play-button" />
+  </div>
+</figure>
     ))}
   </div>
 <br></br>

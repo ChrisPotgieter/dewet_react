@@ -34,3 +34,68 @@
   box-shadow: 0 12px 34px rgba(0,0,0,0.35);
 }
 .photo-card-image { width: 100%; display: block; object-fit: cover; }
+
+/* Viewfinder corners (4 L‑shaped corners) */
+.corner {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  border: 4px solid #d7c46b; /* gold-yellow accent */
+  z-index: 3;
+}
+
+.top-left {
+  top: 12px;
+  left: 12px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.top-right {
+  top: 12px;
+  right: 12px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.bottom-left {
+  bottom: 12px;
+  left: 12px;
+  border-right: none;
+  border-top: none;
+}
+
+.bottom-right {
+  bottom: 12px;
+  right: 12px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Central focus box */
+.focus-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  border: 4px solid #d7c46b;
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+
+  /* Animate to simulate focusing */
+  animation: focusPulse 1.8s ease-in-out infinite;
+}
+
+/* Focus pulsing animation */
+@keyframes focusPulse {
+  0%, 100% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}

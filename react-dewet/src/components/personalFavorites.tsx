@@ -6,7 +6,7 @@ const slidesData2 = [
   { title: "Rome, Italy", image: "./images/image11.jpg" },
   { title: "London, England", image: "./images/image10.jpg" },
   { title: "Paris, France", image: "./images/image12.jpg" },
-  { title: "Berlin, Germany", image: "./images/image13.jpg" },
+  { title: "Outer, Space", image: "./images/image13.jpg" },
   { title: "Tokyo, Japan", image: "./images/image14.jpg" },
 ];
 
@@ -19,8 +19,8 @@ function ProjectDetails({ title, onBack }) {
       exit={{ opacity: 0, y: -30 }}
       transition={{ duration: 0.6 }}
     >
-      <h2>{title}</h2>
-      <p>This is the placeholder for expanded project content.</p>
+      <h2>Will add video function later</h2>
+      <p>This is where the video will go</p>
       <button className="reset-button" onClick={onBack}>← Back</button>
     </motion.div>
   );
@@ -84,7 +84,7 @@ export default function PersonalFavorites() {
                  <div className="hover-play">
 
             <div className="play-button">
-              ▶
+              
           </div>
            <span className="hover-text">{card.title}</span>
         </div>

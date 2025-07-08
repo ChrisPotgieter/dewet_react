@@ -84,7 +84,8 @@
   object-fit: cover;
   transition: transform 0.35s, filter 0.35s;
 }
-.exp-cell:hover img { transform: scale(1.05); filter: brightness(0.7); }
+
+.exp-cell:hover img .hover-play { transform: scale(1.05); filter: brightness(0.7);    }
 
 .exp-cell figcaption {
   position: absolute;
@@ -113,3 +114,92 @@
   transition: box-shadow 0.3s;
 }
 .exp-btn:hover { box-shadow: 0 0 0.45em #ff135a; }
+
+
+.hover-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.play-button {
+  width: 60px;
+  height: 60px;
+  border: 2px solid white;
+  border-radius: 50%;
+  color: white;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(2px);
+  transition: transform 0.3s ease;
+}
+
+.image-card:hover .play-button {
+  transform: scale(1.1);
+}
+
+.exp-cell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* Image zoom + darken on hover */
+.exp-cell:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.7);
+}
+
+/* Show the overlay on hover */
+.exp-cell:hover .hover-play {          /* <‑‑ was never targeted */
+  opacity: 1;
+}
+
+/* =========== OVERLAY ============= */
+.hover-play {
+  position: absolute;
+  inset: 0;                           /* full‑bleed overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;                         /* hidden by default */
+  transition: opacity 0.35s ease;
+  pointer-events: none;               /* clicks go through */
+}
+
+/* =========== CIRCLE ============= */
+.play-button {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #fff;             /* white ring */
+  border-radius: 50%;                 /* circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+/* scale the circle a bit on hover */
+.exp-cell:hover .play-button {
+  transform: scale(1.12);
+}
+
+/* =========== TRIANGLE ============= */
+/* build the ► with borders, keeps it vector‑sharp */
+.play-button::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 16px solid #fff;       /* triangle fill */
+  border-top: 10px solid transparent; /* triangle tips */
+  border-bottom: 10px solid transparent;
+  margin-left: 2px;                   /* optically centre */
+}

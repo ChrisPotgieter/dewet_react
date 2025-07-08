@@ -1,29 +1,48 @@
 import React from "react";
 import '../styles/loadButton.css'
 
-export default function LoadButton({ label = "Show More", href = "#", className = "" ,onClick}) {
-  return (
+export default function LoadButton({
+  label = "Show More",
+  href = "#",
+  className = "",
+  onClick,
+}) {
+  // Regex is more forgiving than strict equality: “SHOW MORE”, “Show more”, etc.
+  const isShowMore = /show\s*more/i.test(label);
 
-    
+  /*  90° clockwise  = down arrow
+      90° counter‑clockwise = up arrow */
+  const rotation = isShowMore ? "rotate(90deg)" : "rotate(-90deg)";
+
+  return (
     <div className={`btn-container ${className}`}>
       <div className="line left-line" />
 
-        <button type="button"
-          className={`btn-content`}
-          onClick={onClick}>
-      <a className="btn-content" href={href}>
-        <span className="btn-title">{label}</span>
-        <span className="icon-arrow-down" aria-hidden>
-          <svg width="66" height="43" viewBox="0 0 66 43" xmlns="http://www.w3.org/2000/svg">
-            <g id="arrow" fill="none" fillRule="evenodd">
-              <path id="arrow-icon-one" d="M40.15 3.89L43.98.14a.47.47 0 01.68 0l21.02 20.65a.94.94 0 010 1.33L44.66 42.86a.47.47 0 01-.68 0l-3.82-3.75a.46.46 0 01.01-.66L56.99 21.86a.47.47 0 000-.67L40.15 4.61a.46.46 0 01.01-.66z" fill="#fff" />
-              <path id="arrow-icon-two" d="M20.15 3.89L23.98.14a.47.47 0 01.68 0l21.02 20.65a.94.94 0 010 1.33L24.66 42.86a.47.47 0 01-.68 0l-3.82-3.75a.46.46 0 01.01-.66L36.99 21.86a.47.47 0 000-.67L20.15 4.61a.46.46 0 01.01-.66z" fill="#fff" />
-              <path id="arrow-icon-three" d="M.15 3.89L3.98.14a.47.47 0 01.68 0l21.02 20.65a.94.94 0 010 1.33L4.66 42.86a.47.47 0 01-.68 0L.16 39.11a.46.46 0 01.01-.66L16.99 21.86a.47.47 0 000-.67L.15 4.61a.46.46 0 01.01-.66z" fill="#fff" />
-            </g>
-          </svg>
-        </span>
-      </a>
-</button>
+      <button className="animated-button" onClick={onClick}>
+        {/* left arrow (arr‑2) */}
+        <svg
+          viewBox="0 0 24 24"
+          className="arr-2"
+          style={{ transform: rotation }}
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z" />
+        </svg>
+
+        <span className="text">{label}</span>
+        <span className="circle" />
+
+        {/* right arrow (arr‑1) */}
+        <svg
+          viewBox="0 0 24 24"
+          className="arr-1"
+          style={{ transform: rotation }}
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z" />
+        </svg>
+      </button>
+
       <div className="line right-line" />
     </div>
   );

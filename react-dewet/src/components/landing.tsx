@@ -2,52 +2,67 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation,Autoplay } from 'swiper/modules';
 import '../styles/landing.css'
 import Header from '../common/Header';
-/*
+
 const slidesData1 = [
   {
-    title: "Rome, Italy",
+    title: "Moments that \nlast forever",
     description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/image11.jpg",
+    image: "./images/photo5.jpg",
     alt: "Rome"
   },
   {
-    title: "London, England",
+    title: "Light.\n Lens.\n Life",
     description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/image10.jpg",
+    image: "./images/photo6.jpg",
     alt: "London"
   },
   {
-    title: "Paris, France",
+    title: "Framing stories,\n one shot at a \ntime",
     description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/image12.jpg",
+    image: "./images/photo7.jpg",
     alt: "Paris"
   }
-];*/
-
-
-const slidesData2 = [
+  ,
   {
-    title: "Rome, Italy",
+    title: "Where emotion meets composition",
     description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/image11.jpg",
-    alt: "Rome"
-  },
-  {
-    title: "London, England",
-    description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/image10.jpg",
-    alt: "London"
-  },
-  {
-    title: "Paris, France",
-    description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/image12.jpg",
+    image: "./images/photo8.jpg",
     alt: "Paris"
   }
 ];
 
-export default function Landing() {
+
+const slidesData2 = [
+  {
+    title: "Moments that last forever",
+    description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
+    image: "./images/photo1.jpg",
+    alt: "Rome"
+  },
+  {
+    title: "Light. Lens. Life",
+    description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
+    image: "./images/photo2.jpg",
+    alt: "London"
+  },
+  {
+    title: "Framing stories, one shot at a time",
+    description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
+    image: "./images/photo3.jpg",
+    alt: "Paris"
+  }
+  ,
+  {
+    title: "Where emotion meets composition",
+    description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
+    image: "./images/photo4.jpg",
+    alt: "Paris"
+  }
+];
+
+export default function Landing(props) {
   return (
+   <section {...props} className="landing">
     <div className="container">
 
       <Header/>
@@ -89,7 +104,7 @@ export default function Landing() {
           disableOnInteraction: false
         }}
       >
-        {slidesData2.map((slide, index) => (
+        {slidesData1.map((slide, index) => (
           <SwiperSlide key={`image-${index}`}>
             <div className="img-slide">
                 <h1>{slide.title}</h1>
@@ -100,5 +115,5 @@ export default function Landing() {
         ))}
       </Swiper>
     </div>
-  );
+  </section>);
 }
