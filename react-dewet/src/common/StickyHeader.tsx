@@ -3,7 +3,7 @@ import { useState } from "react";
 import "../styles/stickyHeader.css";
 
 export default function StickyHeader() {
-  const [hidden, setHidden] = useState(true);
+  const [hidden] = useState(true);
 
   const { scrollY } = useScroll();
 

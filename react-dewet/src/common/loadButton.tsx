@@ -1,17 +1,18 @@
-import React from "react";
-import '../styles/loadButton.css'
+
+import "../styles/loadButton.css";
+
+type LoadButtonProps = {
+  label?: string;
+  className?: string;
+  onClick?: () => void;
+};
 
 export default function LoadButton({
   label = "Show More",
-  href = "#",
   className = "",
   onClick,
-}) {
-  // Regex is more forgiving than strict equality: “SHOW MORE”, “Show more”, etc.
+}: LoadButtonProps) {
   const isShowMore = /show\s*more/i.test(label);
-
-  /*  90° clockwise  = down arrow
-      90° counter‑clockwise = up arrow */
   const rotation = isShowMore ? "rotate(90deg)" : "rotate(-90deg)";
 
   return (
@@ -19,7 +20,6 @@ export default function LoadButton({
       <div className="line left-line" />
 
       <button className="animated-button" onClick={onClick}>
-        {/* left arrow (arr‑2) */}
         <svg
           viewBox="0 0 24 24"
           className="arr-2"
@@ -32,7 +32,6 @@ export default function LoadButton({
         <span className="text">{label}</span>
         <span className="circle" />
 
-        {/* right arrow (arr‑1) */}
         <svg
           viewBox="0 0 24 24"
           className="arr-1"

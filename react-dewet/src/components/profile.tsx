@@ -4,31 +4,33 @@ import '../styles/profile.css';
 import { useEffect, useRef, useState } from "react";
 import CinematographerProfile from "./cinematographerProfile";
 
+const textVariants = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+};
 export default function Profile() {
   const lineRef = useRef(null);
     const [isVisible, setIsVisible] = useState(false);
 
   
     useEffect(() => {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      }, { threshold: 0.5 });
-  
-      if (lineRef.current) observer.observe(lineRef.current);
-      return () => lineRef.current && observer.unobserve(lineRef.current);
-    }, []);
-  
- const text = {
-    initial: { opacity: 0, x: -50 },
-    animate: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 1.2, ease: "easeOut" },
-    },
+  const element = lineRef.current;
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      setIsVisible(true);
+      observer.unobserve(entry.target); // stop observing after it's visible
+    }
+  }, { threshold: 0.5 });
+
+  if (element) observer.observe(element);
+
+  return () => {
+    if (element) observer.unobserve(element); // use captured reference
   };
+}, []);
+
+
 
   return (
     <div  className="pContainer">
@@ -49,7 +51,10 @@ export default function Profile() {
  <section className="hero-final full-col">
       <div className="stack-container">
         {/* optional animated text */}
-        <motion.div className="hero-text" variants={text} initial="initial" animate="animate">
+        <motion.div  className="hero-text"
+        variants={textVariants}
+        initial="initial"
+        animate="animate">
           <h1>
             DE WET
             <br />

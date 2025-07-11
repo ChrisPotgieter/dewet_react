@@ -3,49 +3,61 @@ import { motion, AnimatePresence } from 'framer-motion';
 import '../styles/personalF.css';
 
 const slidesData2 = [
-  { title: "Rome, Italy", image: "./images/image11.jpg" },
-  { title: "London, England", image: "./images/image10.jpg" },
-  { title: "Paris, France", image: "./images/image12.jpg" },
-  { title: "Outer, Space", image: "./images/image13.jpg" },
-  { title: "Tokyo, Japan", image: "./images/image14.jpg" },
+  { title: "Rome, Italy", image: "https://images.pexels.com/photos/1581855/pexels-photo-1581855.jpeg" },
+  { title: "London, England", image: "https://images.pexels.com/photos/1366919/pexels-photo-1366919.jpeg" },
+  { title: "Paris, France", image: "https://images.pexels.com/photos/2397414/pexels-photo-2397414.jpeg" },
+  { title: "Outer, Space", image: "https://images.pexels.com/photos/7662610/pexels-photo-7662610.jpeg" },
+  { title: "Tokyo, Japan", image: "https://images.pexels.com/photos/32889407/pexels-photo-32889407.jpeg" },
 ];
 
-function ProjectDetails({ title, onBack }) {
-  return (
-    <motion.div
-      className="details-component"
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -30 }}
-      transition={{ duration: 0.6 }}
-    >
-      <h2>Will add video function later</h2>
-      <p>This is where the video will go</p>
-      <button className="reset-button" onClick={onBack}>← Back</button>
-    </motion.div>
-  );
-}
+type ProjectDetailsProps = {
+  title: string;          // or whatever makes sense (e.g. ReactNode)
+  onBack: () => void;     // no‑arg callback that returns nothing
+};
+
+export const ProjectDetails: React.FC<ProjectDetailsProps> = ({ title, onBack }) => (
+  <motion.div
+    className="details-component"
+    initial={{ opacity: 0, y: 30 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -30 }}
+    transition={{ duration: 0.6 }}
+  >
+    <h2>{title}</h2>
+    <p>This is where the video will go</p>
+
+    {/* “← Back” button calls the typed callback */}
+    <button className="reset-button" onClick={onBack}>
+      ←Back
+    </button>
+  </motion.div>
+);
 
 export default function PersonalFavorites() {
   const lineRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [selectedId, setSelectedId] = useState(null);
+const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsVisible(true);
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: 0.5 });
+useEffect(() => {
+  const element = lineRef.current;
 
-    if (lineRef.current) observer.observe(lineRef.current);
-    return () => lineRef.current && observer.unobserve(lineRef.current);
-  }, []);
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      setIsVisible(true);
+      observer.unobserve(entry.target); // stop observing after it's visible
+    }
+  }, { threshold: 0.5 });
 
-  const handleCardClick = (idx) => {
-    setSelectedId(idx);
+  if (element) observer.observe(element);
+
+  return () => {
+    if (element) observer.unobserve(element); // use captured reference
   };
+}, []);
+
+const handleCardClick = (idx: number): void => {
+  setSelectedId(idx);
+};
 
   const resetView = () => {
     setSelectedId(null);
@@ -99,7 +111,7 @@ export default function PersonalFavorites() {
                 style={{ backgroundImage: `url(${card.image})` }}
                 transition={{ duration: 0.8 }}
               >
-                <ProjectDetails title={card.title} onBack={resetView} />
+                <ProjectDetails title=''  onBack={resetView} />
               </motion.div>
             )}
           </AnimatePresence>

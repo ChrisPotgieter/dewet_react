@@ -1,13 +1,10 @@
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation,Autoplay } from 'swiper/modules';
 import '../styles/gallery.css'
 import { useEffect, useRef, useState } from 'react';
-import { motion } from "framer-motion";
 import LoadButton from '../common/loadButton';
 
 const ALL_IMAGES = Array.from({ length: 30 }, (_, i) => ({
   id: i,
-  label: `Pic ${i + 1}`,
+  label: `Pic${i + 1}`,
   src: `https://picsum.photos/id/${i + 100}/600/400`,
 }));
 
@@ -23,19 +20,22 @@ export default function Gallery() {
   const add   = () => setVisible((v) => Math.min(v + STEP, ALL_IMAGES.length));
   const reset = () => setVisible(INITIAL);
 
-  const atMax = visible >= 9;
+     useEffect(() => {
+  const element = lineRef.current;
 
-        useEffect(() => {
-          const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) {
-              setIsVisible(true);
-              observer.unobserve(entry.target);
-            }
-          }, { threshold: 0.5 });
-      
-          if (lineRef.current) observer.observe(lineRef.current);
-          return () => lineRef.current && observer.unobserve(lineRef.current);
-        }, []);
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      setIsVisible(true);
+      observer.unobserve(entry.target); // stop observing after it's visible
+    }
+  }, { threshold: 0.5 });
+
+  if (element) observer.observe(element);
+
+  return () => {
+    if (element) observer.unobserve(element); // use captured reference
+  };
+}, []);
         
   return (
     <div className="pContainer">
@@ -64,7 +64,7 @@ export default function Gallery() {
   <div className="exp-controls">
     <LoadButton
       label={visible >= 9 ? "Show Less" : "Show More"}
-      href="#next"
+     
       onClick={visible >= 9 ? reset : add}
     />
   </div>

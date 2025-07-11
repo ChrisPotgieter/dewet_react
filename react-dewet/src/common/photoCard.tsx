@@ -1,4 +1,4 @@
-import React from "react";
+
 import "../styles/photoCard.css";
 
 export default function PhotoCard({

@@ -7,26 +7,26 @@ const slidesData1 = [
   {
     title: "Moments that \nlast forever",
     description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/photo5.jpg",
+    image: "https://images.pexels.com/photos/4819430/pexels-photo-4819430.jpeg",
     alt: "Rome"
   },
   {
     title: "Light.\n Lens.\n Life",
     description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/photo6.jpg",
+    image: "https://images.pexels.com/photos/9823727/pexels-photo-9823727.jpeg",
     alt: "London"
   },
   {
     title: "Framing stories,\n one shot at a \ntime",
     description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/photo7.jpg",
+    image: "https://images.pexels.com/photos/13316873/pexels-photo-13316873.jpeg",
     alt: "Paris"
   }
   ,
   {
     title: "Where emotion meets composition",
     description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/photo8.jpg",
+    image: "https://images.pexels.com/photos/937627/pexels-photo-937627.jpeg",
     alt: "Paris"
   }
 ];
@@ -36,31 +36,33 @@ const slidesData2 = [
   {
     title: "Moments that last forever",
     description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/photo1.jpg",
+    image: "https://images.pexels.com/photos/305086/pexels-photo-305086.jpeg",
     alt: "Rome"
   },
   {
     title: "Light. Lens. Life",
     description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/photo2.jpg",
+    image: "https://images.pexels.com/photos/1738636/pexels-photo-1738636.jpeg",
     alt: "London"
   },
   {
     title: "Framing stories, one shot at a time",
     description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/photo3.jpg",
+    image: "https://images.pexels.com/photos/1484771/pexels-photo-1484771.jpeg",
     alt: "Paris"
   }
   ,
   {
     title: "Where emotion meets composition",
     description: "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum...",
-    image: "./images/photo4.jpg",
+    image: "https://images.pexels.com/photos/1540983/pexels-photo-1540983.jpeg",
     alt: "Paris"
   }
 ];
 
-export default function Landing(props) {
+type LandingProps = React.HTMLAttributes<HTMLElement>;
+
+export default function Landing(props: LandingProps) {
   return (
    <section {...props} className="landing">
     <div className="container">
