@@ -21,7 +21,7 @@ function App() {
         setShowHeader(!entry.isIntersecting);
       },
       {
-        // Tune this threshold to taste; 0.6 = 60 % of Landing still visible
+        // Tune this threshold to taste; 0.6 = 60% of Landing still visible
         threshold: 0.5,
       }
     );

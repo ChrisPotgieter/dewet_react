@@ -107,3 +107,59 @@
   align-items: flex-start;  /* ⬅️ align content to the top */
   justify-content: center;
 }
+
+@media (max-width: 768px) {
+  .hero-final,
+  .hero-final2 {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 10px;
+    text-align: center;
+  }
+
+  .stack-container {
+    aspect-ratio: auto;
+    width: 90%;
+    height: auto;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    position: relative;
+    transform: none !important;
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  .card-front img {
+    height: auto;
+  }
+
+  .hero-text {
+    position: static;
+    margin-top: 10px;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+
+  .hero-text p {
+    font-size: 1rem;
+  }
+
+  .contact-section {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .full-col {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+}

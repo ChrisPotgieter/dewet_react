@@ -119,3 +119,40 @@
   transform: scale(1.1);
 }
 
+@media (max-width: 768px) {
+  .card-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px;
+  }
+
+  .image-card {
+    width: 30%;  /* two cards per row with some gap */
+    height: 40vh;
+  }
+
+  .image-card.expanded {
+    width: 100% !important;
+    height: 100vh !important;
+  }
+
+  .card-text,
+  .hover-text {
+    font-size: 1rem;
+  }
+
+  .play-button {
+    width: 45px;
+    height: 45px;
+    font-size: 22px;
+  }
+
+  .reset-button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+  }
+}
+

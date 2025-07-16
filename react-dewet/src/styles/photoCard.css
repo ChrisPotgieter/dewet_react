@@ -99,3 +99,63 @@
     transform: translate(-50%, -50%) scale(1.08);
   }
 }
+
+@media (max-width: 768px) {
+  .photo-card-container {
+    max-width: 80vw;
+    margin-inline: auto;
+    perspective: 600px; /* smaller perspective for mobile */
+    transition: transform 0.4s ease;
+  }
+
+  .photo-card-container:hover {
+    transform: rotateZ(0.5deg) translateY(-2px);
+  }
+
+  .photo-card-shadow,
+  .photo-card-white-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    transition: transform 0.4s ease;
+  }
+
+  .photo-card-shadow {
+    transform: translate(20px, 20px);
+    background: #1a1a1a;
+    z-index: -2;
+  }
+  
+  .photo-card-white-layer {
+    transform: translate(10px, 9px);
+    background: var(--white);
+    z-index: -1;
+  }
+
+  .photo-card {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+  }
+
+  .photo-card-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Smaller corner decorations */
+  .corner {
+    width: 25px;
+    height: 25px;
+    border-width: 3px;
+  }
+
+  .focus-box {
+    width: 60px;
+    height: 60px;
+    border-width: 3px;
+  }
+}
