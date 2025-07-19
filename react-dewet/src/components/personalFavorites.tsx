@@ -1,46 +1,57 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import '../styles/personalF.css';
+import Vimeo from '@u-wave/react-vimeo';
 
 const slidesData2 = [
-  { title: "Rome, Italy", image: "https://images.pexels.com/photos/1581855/pexels-photo-1581855.jpeg" },
-  { title: "London, England", image: "https://images.pexels.com/photos/1366919/pexels-photo-1366919.jpeg" },
-  { title: "Paris, France", image: "https://images.pexels.com/photos/2397414/pexels-photo-2397414.jpeg" },
-  { title: "Outer, Space", image: "https://images.pexels.com/photos/7662610/pexels-photo-7662610.jpeg" },
-  { title: "Tokyo, Japan", image: "https://images.pexels.com/photos/32889407/pexels-photo-32889407.jpeg" },
+  { title: "Rome, Italy", videoId: "910403022" },
+  { title: "London, England", videoId: "76979871" },
+  { title: "Paris, France", videoId: "1099892481" },
+  { title: "Outer, Space", videoId: "1052846854" },
+  { title: "Tokyo, Japan", videoId: "1100254230" },
 ];
 
 type ProjectDetailsProps = {
-  title: string;          // or whatever makes sense (e.g. ReactNode)
+  videoId: string;          // or whatever makes sense (e.g. ReactNode)
   onBack: () => void;     // no‑arg callback that returns nothing
 };
 
-export const ProjectDetails: React.FC<ProjectDetailsProps> = ({ title, onBack }) => (
-  <motion.div
-    className="details-component"
-    initial={{ opacity: 0, y: 30 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -30 }}
-    transition={{ duration: 0.6 }}
-  >
-    <h2>{title}</h2>
-    <p>This is where the video will go</p>
 
-    {/* “← Back” button calls the typed callback */}
-    <button className="reset-button" onClick={onBack}>
-      ←Back
-    </button>
-  </motion.div>
+export const ProjectDetails: React.FC<ProjectDetailsProps> = ({videoId, onBack }) => (
+  <div className="video-only-container">
+    <button className="close-button" onClick={onBack}>✕</button>
+    <div className="video-wrapper">
+      <Vimeo video={videoId} responsive />
+    </div>
+  </div>
 );
 
 export default function PersonalFavorites() {
   const lineRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 const [selectedId, setSelectedId] = useState<number | null>(null);
+const [thumbnails, setThumbnails] = useState<{ [key: number]: string }>({});
 
 useEffect(() => {
   const element = lineRef.current;
+ const fetchThumbnails = async () => {
+    const results: { [key: number]: string } = {};
 
+    await Promise.all(
+      slidesData2.map(async (card, idx) => {
+        const res = await fetch(
+          `https://vimeo.com/api/oembed.json?url=https://vimeo.com/${card.videoId}`
+        );
+        const data = await res.json();
+        const highRes = data.thumbnail_url.replace('_295x166', '_1280');
+        results[idx] = highRes;
+      })
+    );
+
+    setThumbnails(results);
+  };
+
+  fetchThumbnails();
   const observer = new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting) {
       setIsVisible(true);
@@ -53,6 +64,7 @@ useEffect(() => {
   return () => {
     if (element) observer.unobserve(element); // use captured reference
   };
+  
 }, []);
 
 const handleCardClick = (idx: number): void => {
@@ -84,7 +96,7 @@ const handleCardClick = (idx: number): void => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.3 }}
                 transition={{ duration: 0.6 }}
-                style={{ backgroundImage: `url(${card.image})` }}
+                style={{ backgroundImage: `url(${thumbnails[idx]}` }}
                 onClick={() => handleCardClick(idx)}
               >
                 <motion.div
@@ -104,16 +116,20 @@ const handleCardClick = (idx: number): void => {
               </motion.div>
             )}
 
-            {selectedId === idx && (
-              <motion.div
-                layout
-                className="image-card expanded"
-                style={{ backgroundImage: `url(${card.image})` }}
-                transition={{ duration: 0.8 }}
-              >
-                <ProjectDetails title=''  onBack={resetView} />
-              </motion.div>
-            )}
+          {selectedId !== null && (
+  <div className="modal-overlay" onClick={resetView}>
+    <motion.div
+      className="modal-content"
+      onClick={(e) => e.stopPropagation()}
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.3 }}
+    >
+      <ProjectDetails onBack={resetView} videoId={card.videoId} />
+    </motion.div>
+  </div>
+)}
           </AnimatePresence>
         ))}
       </div>
