@@ -1,5 +1,22 @@
 {
   "projects": {
     "default": "dewet-portfolio"
-  }
+  },
+  "targets": {
+    "your-project-id": {
+      "hosting": {
+        "your-target-name": [
+          "dewet-portfolio.web.app"
+        ]
+      }
+    },
+    "dewet-portfolio": {
+      "hosting": {
+        "portfolio": [
+          "dewet-portfolio"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }

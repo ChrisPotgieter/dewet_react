@@ -4,11 +4,11 @@ import '../styles/personalF.css';
 import Vimeo from '@u-wave/react-vimeo';
 
 const slidesData2 = [
-  { title: "Rome, Italy", videoId: "910403022" },
-  { title: "London, England", videoId: "76979871" },
-  { title: "Paris, France", videoId: "1099892481" },
-  { title: "Outer, Space", videoId: "1052846854" },
-  { title: "Tokyo, Japan", videoId: "1100254230" },
+  { title: "Food Trail SA S2", videoId: "910403022" },
+  { title: "DStv Upsize Campaign", videoId: "1090789009" },
+  { title: "Mega Lekker Escape 2025", videoId: "1083848437" },
+  { title: "Khaya Burwana - Woolies Youth Makers", videoId: "1078789528" },
+  { title: "Envirokid", videoId: "936368296" },
 ];
 
 type ProjectDetailsProps = {
