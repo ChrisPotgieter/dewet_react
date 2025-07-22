@@ -1,74 +1,156 @@
-import '../styles/gallery.css'
 import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import Vimeo from '@u-wave/react-vimeo';
 import LoadButton from '../common/loadButton';
+import '../styles/gallery.css';
 
-const ALL_IMAGES = Array.from({ length: 30 }, (_, i) => ({
-  id: i,
-  label: `Pic${i + 1}`,
-  src: `https://picsum.photos/id/${i + 100}/600/400`,
-}));
+const videos = [
+  { title: "Mega Lekker Escape 2024", videoId: "1078783534" },
+  { title: "Dr Howard and his team were amazing", videoId: "1047232717" },
+  { title: "I knew I could trust someone like Howard", videoId: "1047232597" },
+  { title: "Now, I can't smile enough", videoId: "1047232500" },
+  { title: "Implant and Aesthetic Academy", videoId: "987064823" },
+  { title: "Smoke Screen - Retail Risk Cape Town 2024", videoId: "936379240" },
+  { title: "Bonus Video Example", videoId: "910403022" }, // Add more videos if needed
+];
 
-const INITIAL = 6;   // 3 columns × 2 rows
-const STEP     = 3;  // how many to add per click (one new full row)
+const INITIAL = 6;
 
+type ProjectDetailsProps = {
+  videoId: string;
+  onBack: () => void;
+};
+
+const ProjectDetails: React.FC<ProjectDetailsProps> = ({ videoId, onBack }) => (
+  <div className="video-only-container">
+    <button className="close-button" onClick={onBack}>✕</button>
+    <div className="video-wrapper">
+      <Vimeo video={videoId} responsive />
+    </div>
+  </div>
+);
 
 export default function Gallery() {
-      const lineRef = useRef(null);
-      const [isVisible, setIsVisible] = useState(false);
-  const [visible, setVisible] = useState(INITIAL);
+  const lineRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(INITIAL);
+  const [selectedVideo, setSelectedVideo] = useState<number | null>(null);
+  const [thumbnails, setThumbnails] = useState<{ [key: number]: string }>({});
 
-  const add   = () => setVisible((v) => Math.min(v + STEP, ALL_IMAGES.length));
-  const reset = () => setVisible(INITIAL);
+  useEffect(() => {
+    const element = lineRef.current;
 
-     useEffect(() => {
-  const element = lineRef.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsVisible(true);
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.5 });
 
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      setIsVisible(true);
-      observer.unobserve(entry.target); // stop observing after it's visible
+    if (element) observer.observe(element);
+
+    return () => {
+      if (element) observer.unobserve(element);
+    };
+  }, []);
+
+  useEffect(() => {
+    const fetchThumbnails = async () => {
+      const results: { [key: number]: string } = {};
+
+      await Promise.all(
+        videos.map(async (card, idx) => {
+          const res = await fetch(
+            `https://vimeo.com/api/oembed.json?url=https://vimeo.com/${card.videoId}`
+          );
+          const data = await res.json();
+          const highRes = data.thumbnail_url.replace('_295x166', '_1280');
+          results[idx] = highRes;
+        })
+      );
+
+      setThumbnails(results);
+    };
+
+    fetchThumbnails();
+  }, []);
+
+  const handleVideoClick = (idx: number) => setSelectedVideo(idx);
+  const closeVideo = () => setSelectedVideo(null);
+
+  const toggleShowMore = () => {
+    if (visibleCount === INITIAL) {
+      setVisibleCount(videos.length);
+    } else {
+      setVisibleCount(INITIAL);
     }
-  }, { threshold: 0.5 });
-
-  if (element) observer.observe(element);
-
-  return () => {
-    if (element) observer.unobserve(element); // use captured reference
   };
-}, []);
-        
+
   return (
     <div className="pContainer">
-       <div className="line-heading">
+      <div className="line-heading">
         <span className="light-span">Beyond the screen</span>
         <div
           ref={lineRef}
           className={`horizontal-line ${isVisible ? 'animate' : ''}`}
         ></div>
       </div>
-       <section className="exp-grid-wrap">
-     <div className="exp-grid">
-    {ALL_IMAGES.slice(0, visible).map((img) => (
-      <figure key={img.id} className="exp-cell">
-  <img src={img.src} alt={img.label} />
-  <figcaption>{img.label}</figcaption>
 
-  {/* overlay */}
-  <div className="hover-play">
-    <div className="play-button" />
-  </div>
-</figure>
-    ))}
-  </div>
-<br></br>
-  <div className="exp-controls">
-    <LoadButton
-      label={visible >= 9 ? "Show Less" : "Show More"}
-     
-      onClick={visible >= 9 ? reset : add}
-    />
-  </div>
-</section>
+      {/* Video Grid Section */}
+      <section className="exp-grid-wrap">
+        <div className="exp-grid">
+          {videos.slice(0, visibleCount).map((card, idx) => (
+            <AnimatePresence key={idx}>
+              {selectedVideo === null && (
+                <motion.figure
+                  className="exp-cell"
+                  layout
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.3 }}
+                  transition={{ duration: 0.4 }}
+                  onClick={() => handleVideoClick(idx)}
+                  style={{
+                    backgroundImage: `url(${thumbnails[idx]})`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                  }}
+                >
+                  <figcaption>{card.title}</figcaption>
+                  <div className="hover-play">
+                    <div className="play-button" />
+                  </div>
+                </motion.figure>
+              )}
+
+              {selectedVideo === idx && (
+                <div className="modal-overlay" onClick={closeVideo}>
+                  <motion.div
+                    className="modal-content"
+                    onClick={(e) => e.stopPropagation()}
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <ProjectDetails videoId={card.videoId} onBack={closeVideo} />
+                  </motion.div>
+                </div>
+              )}
+            </AnimatePresence>
+          ))}
+        </div>
+
+        {/* Show More / Show Less */}
+        {videos.length > INITIAL && (
+          <div className="exp-controls">
+            <LoadButton
+              label={visibleCount === INITIAL ? "Show More" : "Show Less"}
+              onClick={toggleShowMore}
+            />
+          </div>
+        )}
+      </section>
     </div>
   );
 }
