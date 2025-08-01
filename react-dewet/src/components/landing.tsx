@@ -65,9 +65,10 @@ type LandingProps = React.HTMLAttributes<HTMLElement>;
 export default function Landing(props: LandingProps) {
   return (
    <section {...props} className="landing">
+     
     <div className="container">
-
-      <Header/>
+ <Header/>
+    
        <Swiper
         className="image-slider1"
         direction="vertical"

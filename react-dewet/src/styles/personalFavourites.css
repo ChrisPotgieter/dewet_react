@@ -1,0 +1,287 @@
+.vimeo-hero-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  
+}
+
+.vimeo-slider {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  position: relative;
+}
+
+.vimeo-card {
+  flex: 1;
+  height: 100%;
+  position: relative;
+}
+
+.vimeo-thumbnail {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vimeo-player-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hover-preview {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: block; /* Make it visible */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  
+}
+
+.vimeo-thumbnail:hover .hover-preview {
+  opacity: 1;
+}
+.vimeo-overlay {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;              /* or a max-width */
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+.vimeo-title {
+  font-size: 3rem;
+  font-weight: bold;
+  text-transform: lowercase;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.vimeo-author {
+  font-size: 1rem;
+  color: #ccc;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.vimeo-overlay {
+  position: absolute;
+  top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* optional, allows clicks to pass through */
+}
+
+.vimeo-play-button:hover {
+  opacity: 0.8;
+}
+
+.play-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  padding: 0.5rem;
+  transition: background 0.3s ease;
+}
+
+.arrow:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.arrow.left {
+  left: 2rem;
+}
+
+.arrow.right {
+  right: 2rem;
+}
+
+.close-button {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  padding: 0.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.close-icon {
+  color: white;
+  width: 20px;
+  height: 20px;
+}
+
+.vimeo-dark-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35); /* Adjust darkness here */
+  z-index: 1;
+}
+.hover-preview.smooth-transition {
+  transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+.vimeo-play-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.play-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-icon {
+  width:35px;
+  height: 35px;
+}
+
+.underline {
+  font-family: "Didot", "Didot LT STD", "Hoefler Text", Garamond, serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 1.2rem;
+  transform: skew(-10deg); 
+  display: inline-block;
+}
+.vimeo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.vimeo-modal {
+  display: flex;
+  width: 90%;
+  max-width: 1200px;
+  height: 80%;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+  justify-content: center; /* horizontally center children */
+}
+
+.modal-left, .modal-right {
+  width: 50%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-left {
+  margin-left: 1%;
+  margin-top: 10%;
+  width: 50%;
+  height: 100%;
+  display:block;
+  align-items: center;
+  justify-content: center;
+}
+.modal-left iframe {
+  width: 90%;
+  height: 90%;
+  max-height: 100%;
+  border: none;
+  object-fit: contain;
+}
+.modal-right {
+  padding: 2rem;
+  color: #fff;
+  font-family: "Didot", serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.modal-right h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.video-meta {
+  font-style: italic;
+  font-size: 1rem;
+  opacity: 0.75;
+  margin-bottom: 1.5rem;
+}
+
+.video-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.vimeo-modal .close-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  padding: 0.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.vimeo-modal .close-icon {
+  color: white;
+  width: 20px;
+  height: 20px;
+}

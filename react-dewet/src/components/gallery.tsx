@@ -89,7 +89,7 @@ export default function Gallery() {
   return (
     <div className="pContainer">
       <div className="line-heading">
-        <span className="light-span">Beyond the screen</span>
+        <span className="light-span">Add testimonials</span>
         <div
           ref={lineRef}
           className={`horizontal-line ${isVisible ? 'animate' : ''}`}

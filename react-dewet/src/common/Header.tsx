@@ -22,7 +22,7 @@ export default function Header() {
         <nav>
           <ul className="nav-links">
             <li><a href="#">Home</a></li>
-            <li><a href="#">Past Work</a></li>
+            <li><a href="#">Portfolio</a></li>
             <li><a href="#">About</a></li>
             <li><a href="#">Contact</a></li>
           </ul>
@@ -37,7 +37,7 @@ export default function Header() {
       <h1 className="corner-title1">UYS</h1>
       <h1 className="corner-title2">FILMS</h1>
             <li><a href="#" onClick={() => setMenuOpen(false)}>Home</a></li>
-            <li><a href="#" onClick={() => setMenuOpen(false)}>Past Work</a></li>
+            <li><a href="#" onClick={() => setMenuOpen(false)}>Portfolio</a></li>
             <li><a href="#" onClick={() => setMenuOpen(false)}>About</a></li>
             <li><a href="#" onClick={() => setMenuOpen(false)}>Contact</a></li>
           </ul>

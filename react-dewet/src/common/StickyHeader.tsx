@@ -29,7 +29,7 @@ export default function StickyHeader() {
 
         {/* Main items */}
         <a href="#" className="nav-link">Home</a>
-        <a href="#" className="nav-link small-only">Past Work</a>
+        <a href="#" className="nav-link small-only">Portfolio</a>
         <a href="#" className="nav-link large-only">About</a>
         <a href="#" className="nav-link large-only">Contact</a>
       </nav>

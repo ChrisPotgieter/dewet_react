@@ -6,13 +6,14 @@ import Gallery from './components/gallery';
 import Landing from './components/landing';
 import PersonalFavorites from './components/personalFavorites';
 import Profile from './components/profile';
+import PersonalFavourites from './components/personalFavourites';
+import VimeoHeroGallery from './components/personalFavourites';
 function App() {
   const [showHeader, setShowHeader] = useState(false);   // false while Landing is in view
 
   useEffect(() => {
     // Make sure your Landing root element has id="landing"
     const landing = document.getElementById("landing");
-    console.log(landing);
     if (!landing) return;
 
     const observer = new IntersectionObserver(
@@ -33,14 +34,16 @@ function App() {
   return (
     
     <>
-      {showHeader && <StickyHeader />}  
+        {showHeader && <StickyHeader />}
      <div className="app">
-       
-       <Landing id="landing" />
+    
+    <Landing id="landing" /> 
+     <VimeoHeroGallery/>
        <PersonalFavorites/>
+       <Profile/>
        <Gallery/>
-      <Profile/>
-      <ContactUs/>
+      
+      <ContactUs/>  
     </div>  
     </>
   )
