@@ -11,13 +11,14 @@ html, body {
   background-color: #0f0f2d; /* Match your background */
 }
 
+
 .container {
   width: 100%;
   height: 100vh;
   position: relative;
   overflow: hidden;
   background-color: #39393C;
-  padding-top: 80px; /* Adjust to match your header height */
+  padding-top: 150px; 
 }
 .img-slide {
   position: relative;

@@ -1,53 +1,69 @@
-/* Sticky header wrapper */
+/* Header container */
 .header-wrapper {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 100;
-  display: flex;
-  justify-content: center;
-  pointer-events: none; /* When hidden, ignore mouse */
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  pointer-events: none;
+  padding: 0.4rem 0;
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
 }
 
-/* Nav container */
+/* Nav bar aligned to right */
 .nav-bar {
-  pointer-events: auto;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  background: white;
-  padding: 1rem 2rem;
-  border-radius: 1.5rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  align-items: center;
+  justify-content: flex-end; /* Align everything to the right */
+  gap: 2rem;
+  padding: 0 2rem;
+  pointer-events: auto;
 }
 
-/* Links */
+/* Logo */
+.home-icon {
+  width: 48px;
+  height: auto;
+  filter: brightness(110%);
+}
+
+/* Navigation links */
 .nav-link {
+  color: white;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
   text-decoration: none;
-  color: black;
-  font-family: sans-serif;
-  font-weight: 500;
-  padding: 0.5rem 1.25rem;
-  border-radius: 0.5rem;
-  border: 1px solid #ccc;
-  transition: background 0.3s;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+/* Underline on hover */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 1px;
+  background: white;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
 }
 
 .nav-link:hover {
-  background: #eee;
+  color: #f0f0f0;
 }
 
-.home-link {
-  background: #eee;
-}
-
-/* Icon size */
-.home-icon {
-  width: 5%;
-  height: 5vh;
-}
-
+/* Hide header on mobile */
 @media (max-width: 768px) {
   .header-wrapper {
     display: none !important;

@@ -39,7 +39,7 @@ function App() {
     
     <Landing id="landing" /> 
      <VimeoHeroGallery/>
-       <PersonalFavorites/>
+  {/*    <PersonalFavorites/>*/}  
        <Profile/>
        <Gallery/>
       

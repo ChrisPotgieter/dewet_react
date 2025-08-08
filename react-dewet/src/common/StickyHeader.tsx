@@ -18,14 +18,14 @@ export default function StickyHeader() {
 
   return (
     <motion.header
-      className="header-wrapper"
-      initial="hidden"
-      animate={!hidden ? "hidden" : "visible"}
-      variants={variants}
-    >
+  className="header-wrapper"
+  initial="hidden"
+  animate="visible"
+  variants={variants}
+>
       <nav className="nav-bar">
         {/* Home icon */}
-       <img className='home-icon' src=" /images/darkLogo.svg" alt="logo" />
+       <img className='home-icon' src=" /logo.svg" alt="logo" />
 
         {/* Main items */}
         <a href="#" className="nav-link">Home</a>
