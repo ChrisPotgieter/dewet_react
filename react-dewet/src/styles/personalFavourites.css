@@ -322,7 +322,7 @@
 
 .line-heading {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: flex-start;
 /* margin-top: 0.rem;*/
   overflow: hidden;
@@ -331,7 +331,7 @@
 }
 
   .light-span {
-  font-size: 1rem;
+  font-size: 1.4rem;
   font-weight: 100;
   margin-bottom: 0.7rem;
   margin-top: 0.7rem;

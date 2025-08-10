@@ -12,22 +12,30 @@
   box-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
 }
 
-/* Nav bar aligned to right */
 .nav-bar {
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: flex-end; /* Align everything to the right */
-  gap: 2rem;
+  justify-content: space-between; /* Separates left and right */
   padding: 0 2rem;
   pointer-events: auto;
 }
-
+.logo-style1 {
+  display: flex;
+  align-items: center; 
+  gap: 2rem;
+}
+.corner-title1 {
+  color: white; /* optional styling */
+  font-size: 1.5rem;
+  font-family: "Bebas Neue", sans-serif;
+  margin: 0; /* removes default h1 margin */
+}
 /* Logo */
-.home-icon {
-  width: 48px;
+.home-icon1 {
+  width: 35px;
   height: auto;
   filter: brightness(110%);
 }

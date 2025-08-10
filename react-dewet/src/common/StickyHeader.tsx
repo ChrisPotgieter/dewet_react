@@ -1,9 +1,8 @@
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { useState } from "react";
 import "../styles/stickyHeader.css";
 
 export default function StickyHeader() {
-  const [hidden] = useState(true);
+  //const [hidden] = useState(true);
 
   const { scrollY } = useScroll();
 
@@ -23,16 +22,20 @@ export default function StickyHeader() {
   animate="visible"
   variants={variants}
 >
-      <nav className="nav-bar">
-        {/* Home icon */}
-       <img className='home-icon' src=" /logo.svg" alt="logo" />
+   <div className="nav-bar">
+<div className="logo-style1">
+  <img className="home-icon1" src="/logo.svg" alt="logo" />
 
-        {/* Main items */}
-        <a href="#" className="nav-link">Home</a>
-        <a href="#" className="nav-link small-only">Portfolio</a>
-        <a href="#" className="nav-link large-only">About</a>
-        <a href="#" className="nav-link large-only">Contact</a>
-      </nav>
+</div>
+
+  <div className="nav-links">
+    <a href="#" className="nav-link">About</a>
+    <a href="#" className="nav-link">Behind The Lens</a>
+    <a href="#" className="nav-link">Past Work</a>
+     <a href="#" className="nav-link">Testimonials</a>
+      <a href="#" className="nav-link">Contact</a>
+  </div>
+</div>
     </motion.header>
   );
 }

@@ -89,7 +89,7 @@ export default function Gallery() {
   return (
     <div className="pContainer">
       <div className="line-heading">
-        <span className="light-span">Add testimonials</span>
+        <span className="light-span">Explore my projects</span>
         <div
           ref={lineRef}
           className={`horizontal-line ${isVisible ? 'animate' : ''}`}
@@ -140,7 +140,7 @@ export default function Gallery() {
             </AnimatePresence>
           ))}
         </div>
-
+<br></br>
         {/* Show More / Show Less */}
         {videos.length > INITIAL && (
           <div className="exp-controls">

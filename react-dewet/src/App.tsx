@@ -4,10 +4,9 @@ import StickyHeader from './common/StickyHeader';
 import ContactUs from './components/contactUs';
 import Gallery from './components/gallery';
 import Landing from './components/landing';
-import PersonalFavorites from './components/personalFavorites';
 import Profile from './components/profile';
-import PersonalFavourites from './components/personalFavourites';
 import VimeoHeroGallery from './components/personalFavourites';
+import Clients from './components/clients';
 function App() {
   const [showHeader, setShowHeader] = useState(false);   // false while Landing is in view
 
@@ -41,6 +40,7 @@ function App() {
      <VimeoHeroGallery/>
   {/*    <PersonalFavorites/>*/}  
        <Profile/>
+       <Clients/>
        <Gallery/>
       
       <ContactUs/>  

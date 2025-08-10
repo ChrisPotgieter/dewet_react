@@ -1,17 +1,17 @@
 
 
 import { motion } from "framer-motion";
-import {
+/*import {
   Film,
   Camera,
   Lightbulb,
   Users,
   Settings,
   Globe,
-} from "lucide-react";
+} from "lucide-react";*/
 import '../styles/CinematographerProfile.css'
 
-const strengths = [
+/*const strengths = [
   {
     icon: Film,
     title: "Cinematic Visual Storytelling",
@@ -49,7 +49,7 @@ const strengths = [
       "Comfortable shooting in fast-paced, high-pressure environments including remote locations, studios, and live sets.",
   },
 ];
-
+*/
 export default function CinematographerProfile() {
   return (
     <motion.div
@@ -62,14 +62,13 @@ export default function CinematographerProfile() {
       <h1 className="profile-title">Cinematographer &amp; Camera Operator</h1>
 
       <p className="profile-description">
-        Visual storyteller with a sharp eye for composition, lighting, and movement.
-        I specialize in crafting cinematic imagery that elevates narrative, brand,
-        or emotion—whether for film, commercial, music video, or documentary.
-        Combining creative vision with technical precision, I bring concepts to
-        life through the lens.
+       Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
+     
+     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
       </p>
 
-      <div className="strength-grid">
+     {/**  <div className="strength-grid">
         {strengths.map(({ icon: Icon, title, desc }) => (
           <motion.div
             key={title}
@@ -86,7 +85,7 @@ export default function CinematographerProfile() {
             </div>
           </motion.div>
         ))}
-      </div>
+      </div>*/}
     </motion.div>
   );
 }
