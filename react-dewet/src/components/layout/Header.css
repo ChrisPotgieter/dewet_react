@@ -1,0 +1,363 @@
+/* Header floats over the top of the hero. */
+.header-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(0.5rem, 1.1vw, 0.9rem) clamp(1rem, 2.4vw, 2.5rem);
+}
+
+/* Dark translucent bar. It's a pseudo-element because backdrop-filter on the header itself
+   would make the fixed mobile menu position relative to the header instead of the screen. */
+.header-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.5));
+  backdrop-filter: blur(4px);
+}
+
+/* ----- Brand ----- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.brand-logo {
+  width: clamp(26px, 3.2vw, 38px);
+}
+
+.brand-name {
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.9vw, 1.65rem);
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+
+/* ----- Desktop nav ----- */
+.nav-links {
+  display: flex;
+  gap: clamp(1rem, 2.6vw, 2.75rem);
+  list-style: none;
+}
+
+.nav-links li a {
+  position: relative;
+  display: block;
+  padding: 0.6rem 0;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.8rem, 1.2vw, 1.05rem);
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* Red underline grows in on hover and stays on the current link. */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent, #E50914);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #fff;
+}
+
+.nav-links li a:hover::after,
+.nav-links li a.active::after {
+  transform: scaleX(1);
+}
+
+/* ----- Mobile ----- */
+.icon-mobile,
+.mobile-menu-root {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    padding: 0.75rem 1.1rem;
+  }
+
+  .brand-logo {
+    width: 30px;
+  }
+
+  .brand-name {
+    font-size: 1.3rem;
+  }
+
+  .icon-mobile {
+    display: block;
+  }
+
+  .header-nav {
+    display: none;
+  }
+
+  /* Slide-in panel + dimmed backdrop. Always mounted so it can animate in and out. */
+  .mobile-menu-root {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 0.45s;
+  }
+
+  .mobile-menu-root.is-open {
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .mobile-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .mobile-menu-root.is-open .mobile-backdrop {
+    opacity: 1;
+  }
+
+  .mobile-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(86vw, 360px);
+    display: flex;
+    flex-direction: column;
+    padding: 1.35rem 1.6rem 1.75rem;
+    overflow-y: auto;
+    background:
+      radial-gradient(ellipse 120% 45% at 100% 0%, color-mix(in srgb, var(--accent, #E50914) 20%, transparent), transparent 70%),
+      linear-gradient(180deg, #131315 0%, #0b0b0c 100%);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: -24px 0 60px rgba(0, 0, 0, 0.6);
+    transform: translateX(100%);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Glowing accent edge down the left side of the panel. */
+  .mobile-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    width: 2px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--accent, #E50914) 30%,
+      var(--accent, #E50914) 70%,
+      transparent
+    );
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent, #E50914) 60%, transparent);
+  }
+
+  .mobile-menu-root.is-open .mobile-panel {
+    transform: translateX(0);
+  }
+
+  .mobile-panel .brand {
+    /* Keeps the wordmark clear of the round menu button. */
+    min-height: 46px;
+    padding-right: 3.5rem;
+  }
+
+  .mobile-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 2.25rem 0 0.6rem;
+  }
+
+  .mobile-eyebrow-text {
+    font-family: "Montserrat", "Inter", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent, #E50914);
+  }
+
+  .mobile-eyebrow-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .mobile-menu {
+    list-style: none;
+  }
+
+  .mobile-menu li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    opacity: 0;
+    transform: translateX(24px);
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-menu-root.is-open .mobile-menu li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.12s + var(--i, 0) * 0.06s);
+  }
+
+  .mobile-menu li a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.05rem 0.25rem;
+    font-family: "Montserrat", "Inter", sans-serif;
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    transition: color 0.25s ease, padding-left 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Red bar that grows in beside the current / pressed link. */
+  .mobile-menu li a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 0;
+    border-radius: 2px;
+    background: var(--accent, #E50914);
+    transform: translateY(-50%);
+    transition: height 0.3s ease;
+  }
+
+  .mobile-menu-num {
+    min-width: 1.6rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--accent, #E50914);
+  }
+
+  .mobile-menu-label {
+    flex: 1;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+
+  .mobile-menu-arrow {
+    font-size: 1.05rem;
+    color: var(--accent, #E50914);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.25s ease, transform 0.3s ease;
+  }
+
+  .mobile-menu li a:hover,
+  .mobile-menu li a:active,
+  .mobile-menu li a:focus-visible,
+  .mobile-menu li a.active {
+    color: #fff;
+    padding-left: 0.85rem;
+    outline: none;
+  }
+
+  .mobile-menu li a:hover::before,
+  .mobile-menu li a:active::before,
+  .mobile-menu li a:focus-visible::before,
+  .mobile-menu li a.active::before {
+    height: 55%;
+  }
+
+  .mobile-menu li a:hover .mobile-menu-arrow,
+  .mobile-menu li a:active .mobile-menu-arrow,
+  .mobile-menu li a:focus-visible .mobile-menu-arrow,
+  .mobile-menu li a.active .mobile-menu-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mobile-panel-footer {
+    margin-top: auto;
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-menu-root.is-open .mobile-panel-footer {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.45s;
+  }
+
+  .mobile-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: 999px;
+    background: var(--accent, #E50914);
+    color: #fff;
+    font-family: "Montserrat", "Inter", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--accent, #E50914) 38%, transparent);
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .mobile-cta:active {
+    transform: scale(0.98);
+    background: color-mix(in srgb, var(--accent, #E50914) 84%, #000);
+  }
+
+  .mobile-panel-copy {
+    text-align: center;
+    font-family: "Montserrat", "Inter", sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-panel,
+  .mobile-backdrop,
+  .mobile-menu li,
+  .mobile-panel-footer {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}

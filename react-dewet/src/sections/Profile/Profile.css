@@ -1,0 +1,234 @@
+/* ----- "Our Services" section ----- */
+.services {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.5rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4.5rem);
+  background: #0b0b0c;
+  color: #fff;
+}
+
+/* Faint, darkened copy of the portrait filling the background. */
+.services-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(1) blur(3px);
+  opacity: 0.14;
+  transform: scale(1.06);
+}
+
+.services-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 11, 12, 0.4), rgba(11, 11, 12, 0.95) 65%);
+}
+
+.services-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ----- Copy ----- */
+.services-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.services-eyebrow-text {
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--accent, #e50914);
+}
+
+.services-eyebrow-line {
+  width: clamp(60px, 8vw, 110px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.services-title {
+  margin: 1rem 0 1.25rem;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: clamp(1.9rem, 3.2vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.services-title-line {
+  display: block;
+}
+
+.services-title-red {
+  color: var(--accent, #e50914);
+}
+
+.services-text {
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.services-learn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.5rem;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.services-learn-more svg {
+  transition: transform 0.3s ease;
+}
+
+.services-learn-more:hover {
+  background: var(--accent, #e50914);
+  border-color: var(--accent, #e50914);
+}
+
+.services-learn-more:hover svg {
+  transform: translateX(3px);
+}
+
+/* ----- Framed portrait ----- */
+.services-media {
+  position: relative;
+  padding: 1.5rem 1.25rem;
+}
+
+/* Red outline peeking out behind the photo, slightly rotated. */
+.services-frame {
+  position: absolute;
+  inset: 1.5rem 1.25rem;
+  border: 2px solid var(--accent, #e50914);
+  border-radius: 16px;
+  transform: rotate(4deg) scale(1.02);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent, #e50914) 35%, transparent);
+}
+
+.services-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  transform: rotate(-1deg);
+}
+
+.services-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ----- Bio popup ----- */
+.bio-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.bio-modal {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 2.5rem 2rem 2rem;
+  color: #fff;
+  background: #121214;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 3px solid var(--accent, #e50914);
+  border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.bio-modal .services-title {
+  margin: 0 2.5rem 1.25rem 0;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.bio-modal-text {
+  margin: 0;
+  white-space: pre-line;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.bio-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.bio-modal-close:hover {
+  background: var(--accent, #e50914);
+}
+
+@media (max-width: 768px) {
+  .services-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .services-media {
+    padding: 1rem 0.75rem;
+  }
+
+  .services-photo {
+    transform: none;
+  }
+
+  .services-frame {
+    inset: 1rem 0.75rem;
+    transform: rotate(3deg);
+  }
+
+  .bio-modal {
+    padding: 2.25rem 1.25rem 1.5rem;
+  }
+}

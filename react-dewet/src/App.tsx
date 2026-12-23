@@ -1,52 +1,58 @@
+import { lazy, Suspense } from "react";
+import StickyHeader from "./components/layout/StickyHeader";
+import ErrorBoundary from "./components/ui/ErrorBoundary";
+import ContactUs from "./sections/Contact/ContactUs";
+import Gallery from "./sections/Gallery/Gallery";
+import Landing from "./sections/Landing/Landing";
+import Profile from "./sections/Profile/Profile";
+import PersonalFavourites from "./sections/Favourites/PersonalFavourites";
+import Clients from "./sections/Clients/Clients";
+import { useAccentColor } from "./hooks/useAccentColor";
+import { useInView } from "./hooks/useInView";
 
-import { useState, useEffect } from 'react';
-import StickyHeader from './common/StickyHeader';
-import ContactUs from './components/contactUs';
-import Gallery from './components/gallery';
-import Landing from './components/landing';
-import Profile from './components/profile';
-import VimeoHeroGallery from './components/personalFavourites';
-import Clients from './components/clients';
-function App() {
-  const [showHeader, setShowHeader] = useState(false);   // false while Landing is in view
+// Lazy so Firebase Auth/Storage and the admin CSS are only downloaded when visiting /admin.
+const AdminApp = lazy(() => import("./admin/AdminApp"));
 
-  useEffect(() => {
-    // Make sure your Landing root element has id="landing"
-    const landing = document.getElementById("landing");
-    if (!landing) return;
+const ADMIN_PATH = "/admin";
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // When Landing is NOT intersecting, show the header
-        setShowHeader(!entry.isIntersecting);
-      },
-      {
-        // Tune this threshold to taste; 0.6 = 60% of Landing still visible
-        threshold: 0.5,
-      }
+/** True for /admin and anything below it (e.g. /admin/). */
+const isAdminPath = (pathname: string) => pathname === ADMIN_PATH || pathname.startsWith(`${ADMIN_PATH}/`);
+
+/** Public portfolio page, or the admin CMS under /admin. */
+export default function App() {
+  useAccentColor();
+
+  if (isAdminPath(window.location.pathname)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0a0a0a" }} />}>
+          <AdminApp />
+        </Suspense>
+      </ErrorBoundary>
     );
-
-    observer.observe(landing);
-    return () => observer.disconnect();
-  }, []);
+  }
 
   return (
-    
-    <>
-        {showHeader && <StickyHeader />}
-     <div className="app">
-    
-    <Landing id="landing" /> 
-     <VimeoHeroGallery/>
-  {/*    <PersonalFavorites/>*/}  
-       <Profile/>
-       <Clients/>
-       <Gallery/>
-      
-      <ContactUs/>  
-    </div>  
-    </>
-  )
+    <ErrorBoundary>
+      <Portfolio />
+    </ErrorBoundary>
+  );
 }
 
-export default App
+function Portfolio() {
+  const [landingRef, landingInView] = useInView<HTMLElement>({ once: false, initialInView: true });
+
+  return (
+    <>
+      {!landingInView && <StickyHeader />}
+      <div className="app">
+        <Landing id="landing" ref={landingRef} />
+        <PersonalFavourites />
+        <Profile />
+        <Clients />
+        <Gallery />
+        <ContactUs />
+      </div>
+    </>
+  );
+}

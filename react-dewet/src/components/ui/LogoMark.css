@@ -1,0 +1,57 @@
+.logo-mark {
+  display: block;
+  height: auto;
+  /* The halves slide past the viewBox edge while animating; the SVG clips them. */
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.logo-mark-left,
+.logo-mark-right {
+  transform-box: fill-box;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Intro: left half rises from below, right half drops from above. */
+.logo-mark-left {
+  animation: logo-mark-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.logo-mark-right {
+  animation: logo-mark-drop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+/* Hover: the halves slide past each other, then spring back on mouse-out. */
+.logo-mark:hover .logo-mark-left {
+  transform: translateY(-12%);
+}
+
+.logo-mark:hover .logo-mark-right {
+  transform: translateY(12%);
+}
+
+@keyframes logo-mark-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes logo-mark-drop {
+  from {
+    transform: translateY(-105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark-left,
+  .logo-mark-right {
+    animation: none;
+    transition: none;
+  }
+}

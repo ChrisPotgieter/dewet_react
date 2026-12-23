@@ -1,0 +1,26 @@
+rules_version = '2';
+
+// Deploy with: firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    // Portfolio content: anyone can read (the public site), only admins can edit (/admin).
+    match /landing/{doc}      { allow read: if true; allow write: if isAdmin(); }
+    match /favourites/{doc}   { allow read: if true; allow write: if isAdmin(); }
+    match /profile/{doc}      { allow read: if true; allow write: if isAdmin(); }
+    match /clients/{doc}      { allow read: if true; allow write: if isAdmin(); }
+    match /testimonials/{doc} { allow read: if true; allow write: if isAdmin(); }
+    match /gallery/{doc}      { allow read: if true; allow write: if isAdmin(); }
+
+    // Signed-in users can read their own user doc (to check their role); admins can read/write all.
+    match /users/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin();
+    }
+  }
+}

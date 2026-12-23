@@ -1,0 +1,144 @@
+.photo-card-container {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem;
+}
+
+/* Tilted glowing red frame peeking out behind the photo corners (matches Our Services). */
+.photo-card-frame {
+  position: absolute;
+  inset: 1.5rem 1.25rem;
+  border: 2px solid var(--accent, #e50914);
+  border-radius: 16px;
+  transform: rotate(-3.5deg) scale(1.02);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent, #e50914) 35%, transparent);
+  transition: transform 0.4s ease;
+}
+
+.photo-card-container:hover .photo-card-frame {
+  transform: rotate(-4.5deg) scale(1.03);
+}
+
+.photo-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  border-radius: 14px;
+  background: #141416;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
+  transform: rotate(1deg);
+  transition: transform 0.4s ease;
+}
+
+.photo-card-container:hover .photo-card {
+  transform: rotate(0.4deg) translateY(-3px);
+}
+
+.photo-card-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.photo-card-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 45%, rgba(0, 0, 0, 0.45) 100%);
+  pointer-events: none;
+}
+
+/* Viewfinder corners (4 L-shaped brackets in brand red) */
+.corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--accent, #e50914);
+  z-index: 3;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.top-left {
+  top: 16px;
+  left: 16px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.top-right {
+  top: 16px;
+  right: 16px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.bottom-left {
+  bottom: 16px;
+  left: 16px;
+  border-right: none;
+  border-top: none;
+}
+
+.bottom-right {
+  bottom: 16px;
+  right: 16px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Central autofocus reticle */
+.focus-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--accent, #e50914);
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent, #e50914) 40%, transparent);
+  z-index: 3;
+  pointer-events: none;
+  animation: focusPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes focusPulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@media (max-width: 768px) {
+  .photo-card-container {
+    padding: 1rem 0.75rem;
+  }
+
+  .photo-card-frame {
+    inset: 1rem 0.75rem;
+    transform: rotate(-2.5deg);
+  }
+
+  .photo-card {
+    transform: none;
+  }
+
+  .corner {
+    width: 22px;
+    height: 22px;
+    border-width: 2px;
+  }
+
+  .focus-box {
+    width: 56px;
+    height: 56px;
+  }
+}

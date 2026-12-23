@@ -1,0 +1,75 @@
+/* Site-wide base styles. Component styles live next to their components. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+@font-face {
+  font-family: "Playlist Script";
+  src: url("/fonts/PlaylistScript.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --white: #fafafa;
+  --text: #e9e9e9;
+  --radius: 10px;
+  /* Brand red used for the hero accent text and highlights. */
+  --accent: #E50914;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: #0f0f2d;
+}
+
+body {
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+}
+
+/* The page scrolls inside .app rather than the window. */
+.app {
+  height: 100vh;
+  min-height: 100vh;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  text-transform: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 100;
+}
+
+/* Default wrapper for a page section. */
+.section-container {
+  position: relative;
+  width: 100%;
+  background-color: #39393C;
+}
+
+/* Two equal columns that stack on mobile (Profile, Contact). */
+.split-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  min-height: 60vh;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .split-section {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}

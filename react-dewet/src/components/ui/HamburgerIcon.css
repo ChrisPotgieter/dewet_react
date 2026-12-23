@@ -1,0 +1,72 @@
+/* Round glass menu button, fixed top-right so it stays above the slide-in panel. */
+.hamburger {
+  position: fixed;
+  top: 0.55rem;
+  right: 1rem;
+  z-index: 1100;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(18, 18, 20, 0.72);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hamburger:hover,
+.hamburger:focus-visible {
+  border-color: var(--accent, #E50914);
+  outline: none;
+}
+
+.hamburger.is-open {
+  border-color: var(--accent, #E50914);
+  background: color-mix(in srgb, var(--accent, #E50914) 18%, rgba(18, 18, 20, 0.9));
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.45),
+    0 0 18px color-mix(in srgb, var(--accent, #E50914) 35%, transparent);
+}
+
+.hamburger-bar {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s ease, background 0.25s ease;
+}
+
+/* Staggered bars: the top one is longer, they even out on hover. */
+.hamburger-bar-top {
+  width: 22px;
+}
+
+.hamburger-bar-bottom {
+  width: 14px;
+  align-self: flex-end;
+  margin-right: 12px;
+}
+
+.hamburger:hover .hamburger-bar-bottom {
+  width: 22px;
+  margin-right: 0;
+}
+
+.hamburger.is-open .hamburger-bar-top {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.hamburger.is-open .hamburger-bar-bottom {
+  width: 22px;
+  margin-right: 0;
+  align-self: center;
+  transform: translateY(-4px) rotate(-45deg);
+}

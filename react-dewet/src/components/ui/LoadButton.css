@@ -1,0 +1,42 @@
+.load-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.load-button-line {
+  width: clamp(60px, 14vw, 180px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.load-button-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.65rem;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.load-button-pill svg {
+  transition: transform 0.3s ease;
+}
+
+.load-button-pill:hover {
+  background: var(--accent, #e50914);
+  border-color: var(--accent, #e50914);
+}
+
+.load-button-pill:hover svg {
+  transform: translateY(2px);
+}

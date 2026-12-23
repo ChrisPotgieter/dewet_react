@@ -1,0 +1,281 @@
+.clients-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 45% at 50% 0%, color-mix(in srgb, var(--accent, #e50914) 9%, transparent), transparent 70%),
+    #0e0e10;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+/* ----- Testimonials ----- */
+.testimonials {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.25rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.testimonials-header {
+  text-align: center;
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.testimonials-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.testimonials-eyebrow-line {
+  width: clamp(36px, 6vw, 80px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.testimonials-eyebrow-text {
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--accent, #e50914);
+}
+
+.testimonials-title {
+  margin: 0;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: clamp(1.85rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.testimonials-title-red {
+  color: var(--accent, #e50914);
+}
+
+.testimonials-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.75rem;
+}
+
+/* Slider dots are mobile-only. */
+.testimonials-dots {
+  display: none;
+}
+
+.testimonial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 1.85rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 2px solid color-mix(in srgb, var(--accent, #e50914) 70%, transparent);
+  border-radius: 14px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+  text-align: left;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.16);
+  border-top-color: var(--accent, #e50914);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.55),
+    0 0 24px color-mix(in srgb, var(--accent, #e50914) 14%, transparent);
+}
+
+.quote-icon {
+  font-size: 1.5rem;
+  color: var(--accent, #e50914);
+  margin-bottom: 1.1rem;
+  display: block;
+}
+
+.testimonial-text {
+  margin: 0 0 1.5rem;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.testimonial-author {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: "Montserrat", "Inter", sans-serif;
+}
+
+.testimonial-author strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+
+.testimonial-author span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+/* ----- Client Logo Ticker ----- */
+.client-slider-container {
+  padding: 1.5rem 0 3.75rem;
+}
+
+.client-slider-label {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.client-slide {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem;
+}
+
+.client-card {
+  box-sizing: border-box;
+  width: 108px;
+  height: 108px;
+  min-width: 108px;
+  max-width: 108px;
+  min-height: 108px;
+  max-height: 108px;
+  flex: 0 0 108px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 12px;
+  text-decoration: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.client-card:hover {
+  transform: translateY(-4px) scale(1.06);
+  border-color: var(--accent, #e50914);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.55),
+    0 0 18px color-mix(in srgb, var(--accent, #e50914) 30%, transparent);
+}
+
+.client-card img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 78%;
+  max-height: 78%;
+  object-fit: contain;
+}
+
+/* Clean dark badge if a logo image URL is missing or broken. */
+.client-card-fallback {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.client-fallback-name {
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 768px) {
+  /* Testimonials become a swipeable scroll-snap slider that peeks the next card. */
+  .testimonials {
+    padding-bottom: 1.5rem;
+  }
+
+  .testimonials-wrapper {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* Bleed to the screen edges so the next card peeks in; padding keeps the first card aligned. */
+    margin: 0 calc(-1 * clamp(1.25rem, 5vw, 4rem));
+    padding: 0.5rem clamp(1.25rem, 5vw, 4rem) 1.25rem;
+    scroll-padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .testimonials-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .testimonial-card {
+    flex: 0 0 84%;
+    scroll-snap-align: center;
+    padding: 1.5rem;
+  }
+
+  .testimonial-card:hover {
+    transform: none;
+  }
+
+  .testimonials-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: 0.25rem;
+  }
+
+  .testimonials-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+
+  .testimonials-dot.active {
+    width: 26px;
+    background: var(--accent, #e50914);
+  }
+
+  .client-slide {
+    padding: 0.35rem;
+  }
+
+  .client-card {
+    width: 78px;
+    height: 78px;
+    min-width: 78px;
+    max-width: 78px;
+    min-height: 78px;
+    max-height: 78px;
+    flex-basis: 78px;
+    padding: 8px;
+  }
+}

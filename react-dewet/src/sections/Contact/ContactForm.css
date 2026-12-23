@@ -1,0 +1,153 @@
+.contact-form-wrap {
+  width: 100%;
+}
+
+.contact-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contact-eyebrow-text {
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--accent, #e50914);
+}
+
+.contact-eyebrow-line {
+  width: clamp(60px, 8vw, 110px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.contact-title {
+  margin: 1rem 0 0.9rem;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: clamp(1.9rem, 3.2vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.contact-title-line {
+  display: block;
+}
+
+.contact-title-red {
+  color: var(--accent, #e50914);
+}
+
+.contact-subtitle {
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: clamp(0.92rem, 1.05vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.contact-input {
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 0.95rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.contact-input:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.contact-input:focus {
+  border-color: var(--accent, #e50914);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #e50914) 22%, transparent);
+}
+
+.contact-textarea {
+  grid-column: 1 / -1;
+  min-height: 130px;
+  resize: vertical;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.contact-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.7rem;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-submit svg {
+  transition: transform 0.3s ease;
+}
+
+.contact-submit:hover {
+  background: var(--accent, #e50914);
+  border-color: var(--accent, #e50914);
+}
+
+.contact-submit:hover svg {
+  transform: translateX(3px);
+}
+
+.contact-sent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.contact-sent svg {
+  color: var(--accent, #e50914);
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-submit {
+    width: 100%;
+    justify-content: center;
+  }
+}
