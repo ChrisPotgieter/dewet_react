@@ -60,13 +60,15 @@ src/
 │   └── Contact/          Photo card + contact form
 ├── components/
 │   ├── layout/           Header, StickyHeader
-│   └── ui/               Reusable building blocks (SectionHeading, AnimatedButton,
-│                         LoadButton, VideoModal, PhotoCard, HamburgerIcon)
-├── data/                 navigation.ts (header links)
+│   └── ui/               Reusable building blocks (LogoMark, SlideTitle, LoadButton,
+│                         VideoModal, HoverPreviewVideo, PhotoCard, HamburgerIcon,
+│                         ErrorBoundary)
+├── data/                 navigation.ts (header links), clientLogos.ts (local logo fallbacks)
 ├── types/content.ts      Content types shared by the site and the admin editors
 ├── hooks/                useInView, useVimeoThumbnails, useFirestoreCollection /
-│                         useFirestoreDoc, useSiteContent (per-section content hooks)
-├── lib/                  firebase.ts (app + Firestore), media.ts (isVideoUrl)
+│                         useFirestoreDoc, useSiteContent (per-section content hooks),
+│                         useAccentColor (site-wide --accent color)
+├── lib/                  firebase.ts (app + Firestore), media.ts (isVideoUrl), text.ts
 └── admin/                Admin CMS (lazy-loaded)
     ├── AdminApp.tsx      Entry: RequireAdmin → AdminPanel
     ├── firebase.ts       Auth + Storage (admin-only, kept out of the public bundle)
@@ -78,7 +80,7 @@ src/
 Conventions:
 
 - Components are PascalCase files; each imports its own CSS file from the same folder.
-- All CSS is global, so class names are prefixed per component (`section-heading-*`, `video-modal-*`, `ap-*` for admin) to avoid collisions.
+- All CSS is global, so class names are prefixed per component (`video-modal-*`, `client-*`, `ap-*` for admin) to avoid collisions.
 - Sections get their content from hooks in `hooks/useSiteContent.ts`, so all page content comes from Firestore.
 
 ## Admin panel
@@ -99,16 +101,17 @@ Visit `/admin` (e.g. `http://localhost:5173/admin` or `https://dewet-portfolio.w
 
 | Section      | Location                                  | Fields                                       |
 | ------------ | ----------------------------------------- | -------------------------------------------- |
-| Landing      | `landing/slides1`, `landing/slides2`      | `slides: { title, image, alt }[]`            |
-| Favourites   | `favourites` collection                   | `title, sideTitle, videoId, description, order` |
-| Profile      | `profile/config`                          | `jobTitle, bio, portraitUrl, nameFirst, nameLast, subTitle, sectionHeading` |
+| Landing      | `landing/slides1`, `landing/slides2`      | `slides: { title, accent, image, alt }[]`    |
+| Theme        | `landing/theme`                           | `accentColor` (hex, drives `--accent` site-wide) |
+| Favourites   | `favourites` collection                   | `title, accent, eyebrow, sideTitle, videoId, description, order` |
+| Profile      | `profile/config`                          | `title, titleRed, bio, portraitUrl`          |
 | Clients      | `clients` collection                      | `title, image, url, bgColor, size, order`    |
 | Testimonials | `testimonials` collection                 | `text, author, role, order`                  |
 | Gallery      | `gallery` collection                      | `title, videoId, visible, order`             |
 
 ### Firestore security rules
 
-The rules live in [`firestore.rules`](firestore.rules): the six content collections are publicly readable and only writable by admins. Publish them with:
+The rules live in [`firestore.rules`](firestore.rules): the content collections (including landing/theme) are publicly readable and only writable by admins. Publish them with:
 
 ```
 firebase deploy --only firestore:rules
@@ -118,4 +121,4 @@ If the rules don't allow public reads, the site can't load content and the secti
 
 ### How the site reads content
 
-Each section uses a hook from `src/hooks/useSiteContent.ts` (`useGalleryVideos`, `useFeaturedVideos`, `useClients`, `useTestimonials`, `useLandingSlides`, `useProfileContent`). They subscribe to Firestore with `onSnapshot`, so admin edits appear on the open site immediately. A section with nothing in Firestore simply renders empty. Firestore's IndexedDB cache is enabled, so repeat visits render instantly.
+Each section uses a hook from `src/hooks/useSiteContent.ts` (`useGalleryVideos`, `useFeaturedVideos`, `useClients`, `useTestimonials`, `useLandingSlides`, `useProfileContent`). They subscribe to Firestore with `onSnapshot`, so admin edits appear on the open site immediately. A section with nothing in Firestore simply renders empty. The accent color is cached in localStorage so reloads don't flash the default.

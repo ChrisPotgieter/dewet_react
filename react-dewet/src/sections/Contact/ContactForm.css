@@ -86,9 +86,36 @@
 }
 
 .contact-textarea {
-  grid-column: 1 / -1;
   min-height: 130px;
   resize: vertical;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact-field-wide {
+  grid-column: 1 / -1;
+}
+
+.contact-input-invalid,
+.contact-input-invalid:hover,
+.contact-input-invalid:focus {
+  border-color: #ff6b73;
+}
+
+.contact-input-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(255, 107, 115, 0.22);
+}
+
+.contact-error {
+  margin: 0.4rem 0.15rem 0;
+  font-family: "Montserrat", "Inter", sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #ff9aa2;
 }
 
 .contact-actions {
